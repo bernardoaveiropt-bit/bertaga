@@ -5,6 +5,7 @@ import ProductGrid from "@/components/ProductGrid";
 import SectionHeading from "@/components/SectionHeading";
 import TrustSection from "@/components/TrustSection";
 import Newsletter from "@/components/Newsletter";
+import PacksShowcase from "@/components/PacksShowcase";
 import { PRODUCTS } from "@/data/products";
 
 export default function HomePage() {
@@ -12,6 +13,7 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <PacksShowcase />
       <section className="container-x mt-14">
         <SectionHeading kicker="Explorar" title="Categorias em destaque" />
         <CategoryGrid />

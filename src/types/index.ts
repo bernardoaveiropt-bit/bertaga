@@ -31,7 +31,7 @@ export interface Product {
   description: string;
   contents?: string[];
   single?: SingleInfo;
-  art: { variant: ArtVariant; from: string; to: string; label: string };
+  art: { variant: ArtVariant; from: string; to: string; label: string; /** Foto real opcional, ex: "/produtos/etb-surging-sparks.jpg" (ficheiro em public/produtos). */ image?: string };
 }
 
 export interface Category {

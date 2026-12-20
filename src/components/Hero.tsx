@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Sparkles } from "lucide-react";
 import ProductArt from "./ProductArt";
+import PackArt from "./PackArt";
 import { PRODUCTS } from "@/data/products";
 import { formatDate, formatEUR } from "@/lib/format";
 
@@ -17,7 +18,7 @@ export default function Hero() {
             <Sparkles className="h-3.5 w-3.5" /> Pré-reservas abertas
           </span>
           <h1 className="text-4xl font-bold leading-[1.05] sm:text-6xl">
-            A próxima expansão <span className="bg-gradient-to-r from-volt via-poke to-sapphire-light bg-clip-text text-transparent">já tem caixa tua.</span>
+            A próxima expansão <span className="bg-gradient-to-r from-volt via-poke to-sapphire-light bg-clip-text text-transparent">já pode ser tua.</span>
           </h1>
           <p className="mt-5 max-w-lg text-lg text-slate-300">
             Mega Evolution chega a {formatDate(featured.releaseDate)}. Reserva agora ao preço de lançamento, paga já e recebes no dia em que o stock chegar.
@@ -33,14 +34,10 @@ export default function Hero() {
           <Link href={`/produto/${featured.slug}`} className="col-span-2 overflow-hidden rounded-3xl border border-ink-500 shadow-glow transition hover:-translate-y-1">
             <ProductArt art={featured.art} className="aspect-[16/11] w-full" />
           </Link>
-          <Link href={`/produto/${etb.slug}`} className="overflow-hidden rounded-2xl border border-ink-500 transition hover:-translate-y-1">
-            <ProductArt art={etb.art} className="aspect-square w-full" />
-          </Link>
-          <div className="grid place-items-center rounded-2xl border border-ink-500 bg-ink-800 p-4 text-center">
-            <div>
-              <p className="font-display text-3xl font-bold text-volt">60 €</p>
-              <p className="text-xs text-slate-300">portes grátis em Portugal Continental</p>
-            </div>
+          <div className="col-span-2 flex items-end justify-center gap-3 rounded-2xl border border-ink-500 bg-ink-800/80 px-4 pb-3 pt-6">
+            <PackArt from="#fde047" to="#ea580c" label="Surging Sparks" className="h-32 w-auto -rotate-6 drop-shadow-xl" />
+            <PackArt from="#f9a8d4" to="#7c3aed" label="Prismatic Evolutions" className="h-36 w-auto drop-shadow-xl" />
+            <PackArt from="#ee1515" to="#6d28d9" label="Mega Evolution" className="h-32 w-auto rotate-6 drop-shadow-xl" />
           </div>
         </div>
       </div>

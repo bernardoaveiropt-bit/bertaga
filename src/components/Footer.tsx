@@ -41,7 +41,7 @@ export default function Footer() {
           <ul className="space-y-3 text-sm text-slate-400">
             <li className="flex gap-2"><Mail className="h-4 w-4 shrink-0 text-volt" /> ola@bertagabox.pt</li>
             <li className="flex gap-2"><Phone className="h-4 w-4 shrink-0 text-volt" /> +351 912 345 678</li>
-            <li className="flex gap-2"><MapPin className="h-4 w-4 shrink-0 text-volt" /> Aveiro, Portugal</li>
+            <li className="flex gap-2"><MapPin className="h-4 w-4 shrink-0 text-volt" /> Funchal, Portugal</li>
           </ul>
           <p className="mb-2 mt-6 text-xs font-semibold uppercase tracking-wider text-slate-500">Pagamentos</p>
           <div className="flex flex-wrap gap-2">

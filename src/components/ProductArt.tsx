@@ -1,5 +1,6 @@
 import { useId } from "react";
 import type { Product } from "@/types";
+import { PackShape } from "./PackArt";
 
 interface Props {
   art: Product["art"];
@@ -31,6 +32,7 @@ export default function ProductArt({ art, view = 0, className }: Props) {
       </defs>
       <rect width="400" height="400" fill="#111726" />
       <rect width="400" height="400" fill={`url(#${bg})`} />
+      {art.image && <image href={art.image} x="0" y="0" width="400" height="400" preserveAspectRatio="xMidYMid slice" />}
       {view === 2 && (
         <g opacity=".12" fill="#fff">
           {Array.from({ length: 6 }).map((_, i) => (
@@ -39,7 +41,7 @@ export default function ProductArt({ art, view = 0, className }: Props) {
         </g>
       )}
       <ellipse cx="200" cy="352" rx={110 * scale} ry="12" fill="#000" opacity=".35" />
-      <g transform={`translate(200 200) rotate(${rot}) scale(${scale}) translate(-200 -200)`}>
+      <g transform={`translate(200 200) rotate(${rot}) scale(${scale}) translate(-200 -200)`} style={art.image ? { display: "none" } : undefined}>
         {variant === "box" && <Box g={g} label={label} />}
         {variant === "etb" && <Etb g={g} label={label} />}
         {variant === "bundle" && <Bundle g={g} label={label} />}
@@ -105,18 +107,17 @@ function Etb({ g, label }: { g: string; label: string }) {
 }
 
 function Bundle({ g, label }: { g: string; label: string }) {
+  void g;
+  const cols: [string, string][] = [["#fde047", "#ea580c"], ["#38bdf8", "#6366f1"], ["#f472b6", "#7c3aed"]];
   return (
     <g>
-      {[0, 1, 2].map((i) => (
-        <g key={i} transform={`translate(${96 + i * 62} ${130 + (i % 2) * 14}) rotate(${(i - 1) * 7} 50 100)`}>
-          <path d="M0 14 L10 0 L90 0 L100 14 L100 196 L90 210 L10 210 L0 196 Z" fill={`url(#${g})`} />
-          <rect x="10" y="20" width="80" height="2" fill="#fff" opacity=".4" />
-          <Ball cx={50} cy={104} r={24} />
-          <Label text="PACK" x={50} y={176} size={14} />
+      {cols.map(([a, b], i) => (
+        <g key={i} transform={`rotate(${(i - 1) * 9} ${130 + i * 70} 300)`}>
+          <svg x={62 + i * 76} y={52 + (i % 2) * 12} width="130" height="221" viewBox="0 0 200 340">
+            <PackShape from={a} to={b} label={label} />
+          </svg>
         </g>
       ))}
-      <rect x="86" y="296" width="228" height="34" rx="10" fill="#0b0f1a" opacity=".85" />
-      <Label text={label} y={319} size={label.length > 16 ? 13 : 16} />
     </g>
   );
 }

@@ -5,7 +5,7 @@ export const FREE_SHIPPING_THRESHOLD = 60;
 export const SHIPPING_OPTIONS: { id: ShippingMethod; name: string; eta: string; price: number; freeOver?: number }[] = [
   { id: "continente", name: "Portugal Continental", eta: "1–3 dias úteis · CTT Expresso", price: 3.99, freeOver: FREE_SHIPPING_THRESHOLD },
   { id: "ilhas", name: "Madeira e Açores", eta: "3–6 dias úteis · CTT", price: 7.9, freeOver: 120 },
-  { id: "levantamento", name: "Levantamento em mão", eta: "Combinado por email · Aveiro", price: 0 },
+  { id: "levantamento", name: "Levantamento em mão", eta: "Combinado por email · Funchal", price: 0 },
 ];
 
 export function shippingCost(method: ShippingMethod, subtotal: number) {
