@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { color-scheme: dark; scroll-behavior: smooth; }
+  body { @apply bg-ink-900 text-slate-200 font-sans antialiased; }
+  h1, h2, h3, h4 { @apply font-display tracking-tight text-white; }
+  ::selection { background: #ffcb05; color: #0b0f1a; }
+  :focus-visible { outline: 2px solid #22d3ee; outline-offset: 2px; }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold transition active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply btn bg-volt text-ink-900 hover:bg-volt-dark shadow-glow; }
+  .btn-ghost { @apply btn border border-ink-500 text-white hover:border-sapphire-light hover:text-sapphire-light; }
+  .btn-red { @apply btn bg-poke text-white hover:bg-poke-dark; }
+  .card { @apply rounded-2xl border border-ink-600 bg-ink-800; }
+  .input { @apply w-full rounded-xl border border-ink-500 bg-ink-900 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-sapphire-light focus:outline-none; }
+  .label { @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-400; }
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
